@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getProjects } from '@/api/api';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Reveal } from '@/components/ui/Reveal';
@@ -8,6 +8,26 @@ import { SectionHead } from '@/components/ui/SectionHead';
 import { useLocationContext } from '@/contexts/LocationContext';
 
 const SPEED = 0.6; // px per frame (~36px/sec)
+
+// Equal-size cards: every card sits in a fixed-width wrapper and stretches to the tallest one
+const EQUAL_CARD_CSS = `
+.rail { align-items: stretch !important; }
+.rail > .rail-item {
+  flex: 0 0 340px;
+  width: 340px;
+  display: flex;
+  align-items: stretch;
+}
+.rail > .rail-item > * {
+  width: 100% !important;
+  min-width: 0;
+  height: auto;
+  flex: 1 1 auto;
+}
+@media (max-width: 640px) {
+  .rail > .rail-item { flex-basis: 280px; width: 280px; }
+}
+`;
 
 export default function ProjectsRail() {
   const { market, isPune } = useLocationContext();
@@ -24,14 +44,6 @@ export default function ProjectsRail() {
     const first = el.children[0] as HTMLElement;
     const dup = el.children[projectsList.length] as HTMLElement;
     return dup.offsetLeft - first.offsetLeft;
-  };
-
-  const by = (d: number) => {
-    const el = rail.current;
-    if (!el) return;
-    const w = loopWidth();
-    if (w && el.scrollLeft + d < 0) el.scrollLeft += w;
-    el.scrollBy({ left: d, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -64,6 +76,7 @@ export default function ProjectsRail() {
 
   return (
     <section className="w sec">
+      <style>{EQUAL_CARD_CSS}</style>
       <Reveal>
         <SectionHead
           eyebrow="Off-plan"
@@ -81,7 +94,6 @@ export default function ProjectsRail() {
         />
       </Reveal>
       <div className="rail-w">
-        <button className="arr l" aria-label="Previous" onClick={() => by(-340)}><ArrowLeft /></button>
         <div
           className="rail"
           ref={rail}
@@ -93,10 +105,11 @@ export default function ProjectsRail() {
           onBlur={play}
         >
           {[...projectsList, ...projectsList].map((p, i) => (
-            <ProjectCard key={`${market}-${p.id}-${i}`} p={p} />
+            <div className="rail-item" key={`${market}-${p.id}-${i}`}>
+              <ProjectCard p={p} />
+            </div>
           ))}
         </div>
-        <button className="arr r" aria-label="Next" onClick={() => by(340)}><ArrowRight /></button>
       </div>
     </section>
   );

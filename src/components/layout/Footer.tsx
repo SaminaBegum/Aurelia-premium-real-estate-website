@@ -14,6 +14,7 @@ import { SITE } from '@/data/site';
 import { getFooterExplore, FOOTER_COMPANY } from '@/data/navigation';
 import { post } from '@/api/api';
 import { useLocationContext } from '@/contexts/LocationContext';
+import { buildWhatsAppUrl, openWhatsApp } from '@/lib/whatsapp';
 
 export default function Footer() {
   const { market, locationInfo } = useLocationContext();
@@ -29,10 +30,21 @@ export default function Footer() {
   const subscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = e.currentTarget;
-    const email = new FormData(f).get('email');
-    await post('/subscribe', { email });
+    const email = String(new FormData(f).get('email') || '').trim();
+    if (!email) return;
+
+    post('/subscribe', { email }).catch(() => {});
     f.reset();
-    alert('Thank you for subscribing!');
+
+    const waUrl = buildWhatsAppUrl({
+      type: 'newsletter',
+      market,
+      data: {
+        Email: email,
+        Message: `Hi, I would like to subscribe to the latest property updates and exclusive listings from Aurelia Real Estate (${market === 'Pune' ? 'Pune, India' : 'Dubai, UAE'}).`,
+      },
+    });
+    openWhatsApp(waUrl);
   };
 
   return (

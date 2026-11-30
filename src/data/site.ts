@@ -3,8 +3,8 @@ export const SITE = {
   name: 'Aurelia Real Estate Company',
   tagline: 'Beyond Properties. Beyond Expectations.',
   phones: [
-    { label: 'India', display: '+91 20 4123 4567', href: 'tel:+912041234567' },
-    { label: 'UAE', display: '+971 4 589 7822', href: 'tel:+97145897822' },
+    { label: 'India', display: '+91 86239 80239', href: 'tel:+918623980239' },
+    { label: 'UAE', display: '+91 86239 80239', href: 'tel:+918623980239' },
   ],
   offices: [
     { city: 'Pune', address: 'Camp, Pune - 411001, Maharashtra, India' },
@@ -15,9 +15,9 @@ export const SITE = {
     Dubai: 'dubai@aureliarealestate.com',
     general: 'info@aureliarealestate.com',
   },
-  whatsapp: 'https://wa.me/912041234567',
-  whatsappPune: 'https://wa.me/912041234567',
-  whatsappDubai: 'https://wa.me/97145897822',
+  whatsapp: 'https://wa.me/918623980239',
+  whatsappPune: 'https://wa.me/918623980239',
+  whatsappDubai: 'https://wa.me/918623980239',
   socials: { linkedin: '#', instagram: '#', youtube: '#', facebook: '#' },
 };
 
@@ -29,7 +29,7 @@ export const SITE_LOCATION = {
     topBarLocation: 'Pune, Maharashtra, India',
     phone: SITE.phones[0],
     email: 'pune@aureliarealestate.com',
-    whatsapp: 'https://wa.me/912041234567',
+    whatsapp: 'https://wa.me/918623980239',
     currency: '₹' as const,
     currencyName: 'INR',
     footerTagline: 'Beyond Properties. Beyond Expectations. Premium real estate across Pune, Maharashtra — from first search to final handover.',
@@ -41,7 +41,7 @@ export const SITE_LOCATION = {
     topBarLocation: 'Business Bay, Dubai, UAE',
     phone: SITE.phones[1],
     email: 'dubai@aureliarealestate.com',
-    whatsapp: 'https://wa.me/97145897822',
+    whatsapp: 'https://wa.me/918623980239',
     currency: 'AED' as const,
     currencyName: 'AED',
     footerTagline: 'Beyond Properties. Beyond Expectations. Premium real estate across Dubai, UAE — from first search to final handover.',

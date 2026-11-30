@@ -785,6 +785,7 @@ export default function ProjectDetail() {
             btn="Send enquiry"
             init={`Hi, please send me more details on ${p.name} in ${p.loc}.`}
             fields={ENQUIRY_FIELDS}
+            propertyOrProject={`${p.name} (${p.loc})`}
           />
         </div>
       </section>

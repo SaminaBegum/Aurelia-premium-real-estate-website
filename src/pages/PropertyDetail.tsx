@@ -481,6 +481,7 @@ export default function PropertyDetail() {
               btn="Send enquiry"
               init={`Hi, I’m interested in “${l.title}” in ${l.loc}. Please share more details.`}
               fields={ENQUIRY_FIELDS}
+              propertyOrProject={`${l.title} (${l.loc})`}
             />
           </div>
         </aside>

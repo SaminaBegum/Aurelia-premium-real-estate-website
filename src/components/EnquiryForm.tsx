@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, MessageCircle } from 'lucide-react';
 import type { Field } from '@/data/types';
 import { submitEnquiry, EnquiryType } from '@/api/api';
+import { useLocationContext } from '@/contexts/LocationContext';
+import { buildWhatsAppUrl, openWhatsApp } from '@/lib/whatsapp';
 
 interface Props {
   fields: Field[];
@@ -9,17 +11,21 @@ interface Props {
   type?: EnquiryType;
   note?: string;
   init?: string;
+  propertyOrProject?: string;
 }
 
-/** Generic form: builds inputs from a field list and posts them through api/enquiries. */
+/** Generic form: builds inputs from a field list and posts them through api/enquiries and WhatsApp. */
 export function EnquiryForm({
   fields,
   btn,
   type = 'contact',
   note = 'We’ll respond within one business day.',
   init = '',
+  propertyOrProject,
 }: Props) {
+  const { market } = useLocationContext();
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [waUrl, setWaUrl] = useState<string>('');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,11 +35,26 @@ export function EnquiryForm({
       new FormData(e.currentTarget).entries(),
     ) as Record<string, string>;
 
+    // Generate formatted WhatsApp message and click-to-chat URL
+    const url = buildWhatsAppUrl({
+      type,
+      market,
+      propertyOrProject,
+      data,
+    });
+    setWaUrl(url);
+
     try {
-      await submitEnquiry(type, data);
+      // Fire backend enquiry in background
+      submitEnquiry(type, data).catch(() => {});
+      
+      // Open WhatsApp pre-filled conversation directly
+      openWhatsApp(url);
       setState('done');
     } catch (err) {
-      setState('error');
+      // Fallback: still open WhatsApp even if backend network call failed
+      openWhatsApp(url);
+      setState('done');
     }
   };
 
@@ -41,9 +62,33 @@ export function EnquiryForm({
     return (
       <div className="ok">
         <Check size={22} />
-        <p>
-          <b>Thank you!</b> {note}
-        </p>
+        <div>
+          <p>
+            <b>Thank you!</b> {note}
+          </p>
+          {waUrl && (
+            <p style={{ marginTop: '0.75rem' }}>
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn gold"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.9rem',
+                  padding: '0.5rem 1rem',
+                  borderRadius: '6px',
+                  textDecoration: 'none',
+                  marginTop: '0.25rem',
+                }}
+              >
+                <MessageCircle size={16} /> Continue to WhatsApp
+              </a>
+            </p>
+          )}
+        </div>
       </div>
     );
 

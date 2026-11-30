@@ -140,7 +140,18 @@ export const PROJECT_IMAGES: Record<string, string[]> = {
   ],
 
   // --- Dubai Residential ---
-  'palm-jebel-ali': ['palm-jebel-ali-1.jpg'],
+  'palm-jebel-ali': [
+    'palm-jebel-ali-1.jpg',
+    'palm-jebel-ali-2.jpg',
+    'palm-jebel-ali-3.jpg',
+    'palm-jebel-ali-4.jpg',
+    'palm-jebel-ali-5.jpg',
+    'palm-jebel-ali-6.jpg',
+    'palm-jebel-ali-7.jpg',
+    'palm-jebel-ali-8.jpg',
+    'palm-jebel-ali-9.jpg',
+    'palm-jebel-ali-10.jpg',
+  ],
   'binghatti-aquarise': [
     'binghatti-aquarise-1.webp',
     'binghatti-aquarise-2.webp',

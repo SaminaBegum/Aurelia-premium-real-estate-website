@@ -92,12 +92,12 @@ describe('Location-based Content Separation', () => {
   it('returns location-separated contact information and currency', () => {
     expect(SITE_LOCATION.Pune.city).toBe('Pune');
     expect(SITE_LOCATION.Pune.country).toBe('India');
-    expect(SITE_LOCATION.Pune.phone.display).toContain('+91');
+    expect(SITE_LOCATION.Pune.phone.display).toBe('+91 86239 80239');
     expect(SITE_LOCATION.Pune.currency).toBe('₹');
 
     expect(SITE_LOCATION.Dubai.city).toBe('Dubai');
     expect(SITE_LOCATION.Dubai.country).toBe('UAE');
-    expect(SITE_LOCATION.Dubai.phone.display).toContain('+971');
+    expect(SITE_LOCATION.Dubai.phone.display).toBe('+91 86239 80239');
     expect(SITE_LOCATION.Dubai.currency).toBe('AED');
   });
 
