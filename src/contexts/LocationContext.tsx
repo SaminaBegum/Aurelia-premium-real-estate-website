@@ -74,16 +74,15 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('aurelia_country', nextMarket === 'Pune' ? 'India' : 'Dubai');
     } catch (e) {}
 
-    // If the current URL has an explicit 'market' query param, update it in-place
-    // without redirecting to any other page or resetting the scroll position.
-    const searchParams = new URLSearchParams(location.search);
-    if (searchParams.has('market') && searchParams.get('market') !== nextMarket) {
-      searchParams.set('market', nextMarket);
-      navigate(
-        { pathname: location.pathname, search: searchParams.toString(), hash: location.hash },
-        { replace: true, preventScrollReset: true }
-      );
-    }
+    // Always navigate to the selected location's homepage starting at the top
+    navigate(`/?market=${nextMarket}`, { replace: false });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+    });
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 10);
   };
 
   const locationInfo = SITE_LOCATION[market];

@@ -2,14 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { A } from '@/lib/assets';
 import { useLocationContext } from '@/contexts/LocationContext';
+import puneherovideo from "@/assets/images/pune-hero-4.mp4";
 
 // Existing Dubai CTA video (The Opus by Omniyat)
 const DUBAI_CTA_VIDEO =
   'https://cdn.prod.website-files.com/64cd0df1806781d956403b26/651712fc5af65256949fa279_opus-hero-d-transcode.mp4';
 
-// Premium Pune luxury real estate video (Kolte-Patil luxury residences)
-const PUNE_CTA_VIDEO =
-  'https://www.koltepatil.com/assets/dist/videos/home_main_video_desktop.mp4';
+// Pune CTA video (local asset)
+const PUNE_CTA_VIDEO = puneherovideo;
 
 export default function ContactCTA() {
   const { isPune } = useLocationContext();

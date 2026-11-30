@@ -13,6 +13,8 @@ import { useLocationContext } from '@/contexts/LocationContext';
 // Pune local hero videos
 import puneHero1 from '@/assets/images/pune-hero-1.mp4';
 import puneHero2 from '@/assets/images/pune-hero-2.mp4';
+import puneHero3 from '@/assets/images/pune-hero-3.mp4';
+import puneHero4 from '@/assets/images/pune-hero-4.mp4';
 
 // Existing Dubai hero video slides – unchanged.
 export const DUBAI_HERO_PROJECT_IDS = [
@@ -33,15 +35,19 @@ const DUBAI_HERO_VIDEOS: Record<string, string> = {
     'https://binghattiweb.imgix.net/hero-desktop-new-1.mp4',
 };
 
-// Pune hero slides – two local videos.
+// Pune hero slides – 4 local premium videos.
 export const PUNE_HERO_PROJECT_IDS = [
   'rohan-ekam',
   '24k-manor',
+  'godrej-river-crest',
+  'lodha-massimo',
 ];
 
 const PUNE_HERO_VIDEOS: Record<string, string> = {
-  '24k-manor': puneHero1,
-  'rohan-ekam': puneHero2,
+  'rohan-ekam': puneHero2,        // modern city apartments
+  '24k-manor': puneHero1,         // aerial manor / luxury residential
+  'godrej-river-crest': puneHero3, // luxury interior / high-end living room
+  'lodha-massimo': puneHero4,     // aerial panorama of modern city buildings
 };
 
 export default function HeroSection() {
