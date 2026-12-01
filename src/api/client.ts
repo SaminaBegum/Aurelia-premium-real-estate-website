@@ -21,7 +21,18 @@ export async function post<T = unknown>(
     body: JSON.stringify(body),
   });
 
-  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  if (!res.ok) {
+    let message = `Request failed (${res.status})`;
+    try {
+      const payload = (await res.json()) as { message?: string };
+      if (payload && typeof payload.message === 'string' && payload.message) {
+        message = payload.message;
+      }
+    } catch {
+      // Non-JSON error body — keep the status message.
+    }
+    throw new Error(message);
+  }
 
   return res.json() as Promise<T>;
 }

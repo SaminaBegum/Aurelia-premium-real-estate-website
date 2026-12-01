@@ -67,10 +67,8 @@ export default function Header() {
         </a>
         <div className="top-auth hide-m">
           <Link to="/login">
-            <User size={13} /> Log In
+            <User size={13} /> Account
           </Link>
-          <span className="sep">·</span>
-          <Link to="/create-account">Create Account</Link>
         </div>
       </div>
 
@@ -117,10 +115,7 @@ export default function Header() {
 
           <div className="auth-m show-m">
             <Link to="/login" className="btn-o" onClick={closeMenus}>
-              Log In
-            </Link>
-            <Link to="/create-account" className="btn gold" onClick={closeMenus}>
-              Create Account
+              <User size={14} /> Account
             </Link>
           </div>
 

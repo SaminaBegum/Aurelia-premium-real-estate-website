@@ -12,10 +12,21 @@ import serviceBg3 from '@/assets/images/service-bg-3.jpg';
 import serviceBg4 from '@/assets/images/service-bg-4.jpg';
 import serviceBg5 from '@/assets/images/service-bg-5.jpg';
 import serviceBg6 from '@/assets/images/service-bg-6.jpg';
+import servicepuneBg2 from '@/assets/images/godrej-river-crest-18.webp';
 
 const SERVICE_IMAGES = [
   serviceBg1,
   serviceBg2,
+  serviceBg3,
+  serviceBg4,
+  serviceBg5,
+  serviceBg6,
+];
+
+// Pune view: only card 02 (index 1) uses the new Pune image, rest unchanged.
+const PUNE_SERVICE_IMAGES = [
+  serviceBg1,
+  servicepuneBg2,
   serviceBg3,
   serviceBg4,
   serviceBg5,
@@ -257,6 +268,7 @@ const STYLES = `
 export default function ServicesSection() {
   const { market, isPune } = useLocationContext();
   const currentServices = getServices(market);
+  const images = isPune ? PUNE_SERVICE_IMAGES : SERVICE_IMAGES;
 
   return (
     <section className="w sec">
@@ -275,7 +287,7 @@ export default function ServicesSection() {
       <div className="sv">
         {currentServices.map(([t, ic, d, to], k) => {
           const C = ICONS[ic];
-          const bgImg = SERVICE_IMAGES[k % SERVICE_IMAGES.length];
+          const bgImg = images[k % images.length];
           return (
             <Reveal key={t} d={k * 80}>
               <div className="sx-card" onMouseMove={onMove}>

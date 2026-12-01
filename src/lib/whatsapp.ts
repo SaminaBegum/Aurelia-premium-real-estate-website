@@ -5,6 +5,7 @@
 
 export const AURELIA_PHONE_NUMBER = '+91 86239 80239';
 export const AURELIA_WHATSAPP_NUMBER = '918623980239'; // International format without '+' or spaces
+export const AURELIA_WHATSAPP_NUMBER_DUBAI = '971585150487'; // Dubai tab WhatsApp number
 export const AURELIA_TEL_HREF = 'tel:+918623980239';
 
 export interface WhatsAppPayload {
@@ -167,7 +168,8 @@ export function buildWhatsAppUrl({
   lines.push('\n_Sent via Aurelia Real Estate website_');
 
   const text = lines.join('\n');
-  return `https://wa.me/${AURELIA_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  const number = market === 'Dubai' ? AURELIA_WHATSAPP_NUMBER_DUBAI : AURELIA_WHATSAPP_NUMBER;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 
 /**

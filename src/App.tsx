@@ -17,8 +17,7 @@ import Developers from '@/pages/Developers';
 import Invest from '@/pages/Invest';
 import Insights from '@/pages/Insights';
 import Saved from '@/pages/Saved';
-import Login from '@/pages/Login';
-import Register from '@/pages/Register';
+import Auth from '@/pages/Auth';
 import NotFound from '@/pages/NotFound';
 
 export default function App() {
@@ -41,9 +40,9 @@ export default function App() {
         <Route path="/invest" element={<Invest />} />
         <Route path="/insights" element={<Insights />} />
         <Route path="/saved" element={<Saved />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/create-account" element={<Register />} />
+        <Route path="/login" element={<Auth />} />
+        <Route path="/register" element={<Auth />} />
+        <Route path="/create-account" element={<Auth />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

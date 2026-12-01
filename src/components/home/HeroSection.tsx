@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search, SlidersHorizontal } from 'lucide-react';
@@ -118,6 +117,67 @@ export default function HeroSection() {
 
   return (
     <section className="hero">
+      {/* Mobile-only adjustments (desktop unaffected) */}
+      <style>{`
+        @media (max-width: 768px) {
+          /* Dark gradient overlay so text is readable over the video */
+          .hero .hs::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+              180deg,
+              rgba(0, 0, 0, 0.55) 0%,
+              rgba(0, 0, 0, 0.42) 40%,
+              rgba(0, 0, 0, 0.65) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+          }
+
+          .hero .hero-in {
+            position: relative;
+            z-index: 2;
+          }
+
+          /* Eyebrow */
+          .hero .eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            line-height: 1.5;
+            color: #e8c878;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+            margin-bottom: 10px;
+          }
+
+          /* Heading */
+          .hero .hero-in h1 {
+            font-size: clamp(28px, 8vw, 36px);
+            line-height: 1.18;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+          }
+
+          /* Paragraph */
+          .hero .hero-in > p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.93);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+            margin-bottom: 20px;
+          }
+
+          /* Search card */
+          .hero .hsb {
+            margin-top: 18px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+          }
+        }
+      `}</style>
+
       {slides.map((s, k) => {
         const videoSrc = heroVideos[s.id] ?? '';
 

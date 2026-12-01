@@ -95,6 +95,58 @@
 }
 
 /* Form fields */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f6f3ec;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 5px;
+  margin-bottom: 26px;
+}
+.auth-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 9px;
+  padding: 11px 10px;
+  font: 600 13px Montserrat, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--mut);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.auth-tab:hover {
+  color: var(--bur);
+}
+.auth-tab.active {
+  background: #fff;
+  color: var(--bur);
+  border-color: rgba(180, 146, 74, 0.4);
+  box-shadow: 0 6px 16px rgba(12, 12, 13, 0.08);
+}
+.auth-tab.active svg {
+  color: var(--gold);
+}
+.auth-footer button.auth-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 6px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--gold);
+  cursor: pointer;
+}
+.auth-footer button.auth-link:hover {
+  color: var(--bur);
+  text-decoration: underline;
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

@@ -17,7 +17,7 @@ import { useLocationContext } from '@/contexts/LocationContext';
 import { buildWhatsAppUrl, openWhatsApp } from '@/lib/whatsapp';
 
 export default function Footer() {
-  const { market, locationInfo } = useLocationContext();
+  const { market, country, locationInfo } = useLocationContext();
   const exploreLinks = getFooterExplore(market);
 
   const links = (items: [string, string][]) =>
@@ -33,7 +33,9 @@ export default function Footer() {
     const email = String(new FormData(f).get('email') || '').trim();
     if (!email) return;
 
-    post('/subscribe', { email }).catch(() => {});
+    post('/subscribe', { email, market, country, page: location.hash }).catch(
+      () => {},
+    );
     f.reset();
 
     const waUrl = buildWhatsAppUrl({

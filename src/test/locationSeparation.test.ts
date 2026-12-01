@@ -97,7 +97,7 @@ describe('Location-based Content Separation', () => {
 
     expect(SITE_LOCATION.Dubai.city).toBe('Dubai');
     expect(SITE_LOCATION.Dubai.country).toBe('UAE');
-    expect(SITE_LOCATION.Dubai.phone.display).toBe('+91 86239 80239');
+    expect(SITE_LOCATION.Dubai.phone.display).toBe('+971 585150487');
     expect(SITE_LOCATION.Dubai.currency).toBe('AED');
   });
 

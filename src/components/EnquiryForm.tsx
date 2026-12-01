@@ -23,7 +23,7 @@ export function EnquiryForm({
   init = '',
   propertyOrProject,
 }: Props) {
-  const { market } = useLocationContext();
+  const { market, country } = useLocationContext();
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [waUrl, setWaUrl] = useState<string>('');
 
@@ -45,9 +45,11 @@ export function EnquiryForm({
     setWaUrl(url);
 
     try {
-      // Fire backend enquiry in background
-      submitEnquiry(type, data).catch(() => {});
-      
+      // Fire backend enquiry (email notification) in background
+      submitEnquiry(type, data, { market, country, propertyOrProject }).catch(
+        () => {},
+      );
+
       // Open WhatsApp pre-filled conversation directly
       openWhatsApp(url);
       setState('done');

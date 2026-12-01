@@ -64,7 +64,7 @@ export const projects:Project[]=ROWS.map(([id,name,dev,loc,market,tag,bhk,area,p
     id,name,dev,category,loc,market,tag,bhk,area,price,type,logo,sold,done,beds,
     img:real[0]??img,
     coords:g.c,near:g.n??NEAR_DEFAULT[market],amenities:AMENITIES[market],
-    gallery:real.length?real:[img,'interior.jpg',...fallbackSiblings].slice(0,5),
+    gallery:real.length?Array.from(new Set(real)):Array.from(new Set([img,'interior.jpg',...fallbackSiblings])).slice(0,5),
     desc,
     videos:PROJECT_VIDEOS[id]??[],
     quote:category==='Commercial'

@@ -1,25 +1,27 @@
 import { describe, it, expect } from 'vitest';
 import { SITE, SITE_LOCATION, MARKETS } from '@/data/site';
-import { buildWhatsAppUrl, AURELIA_PHONE_NUMBER, AURELIA_WHATSAPP_NUMBER } from '@/lib/whatsapp';
+import { buildWhatsAppUrl, AURELIA_PHONE_NUMBER, AURELIA_WHATSAPP_NUMBER, AURELIA_WHATSAPP_NUMBER_DUBAI } from '@/lib/whatsapp';
 
 describe('Global Phone Number & WhatsApp Integration', () => {
-  it('uses the single official phone number across all site configurations', () => {
+  it('uses location-wise phone and WhatsApp numbers across all site configurations', () => {
     expect(SITE.phones[0].display).toBe('+91 86239 80239');
     expect(SITE.phones[0].href).toBe('tel:+918623980239');
-    expect(SITE.phones[1].display).toBe('+91 86239 80239');
-    expect(SITE.phones[1].href).toBe('tel:+918623980239');
+    expect(SITE.phones[1].display).toBe('+971 585150487');
+    expect(SITE.phones[1].href).toBe('tel:+971585150487');
 
     expect(SITE_LOCATION.Pune.phone.display).toBe('+91 86239 80239');
     expect(SITE_LOCATION.Pune.phone.href).toBe('tel:+918623980239');
-    expect(SITE_LOCATION.Dubai.phone.display).toBe('+91 86239 80239');
-    expect(SITE_LOCATION.Dubai.phone.href).toBe('tel:+918623980239');
+    expect(SITE_LOCATION.Dubai.phone.display).toBe('+971 585150487');
+    expect(SITE_LOCATION.Dubai.phone.href).toBe('tel:+971585150487');
 
     expect(MARKETS[0].phone.display).toBe('+91 86239 80239');
-    expect(MARKETS[1].phone.display).toBe('+91 86239 80239');
+    expect(MARKETS[1].phone.display).toBe('+971 585150487');
 
     expect(SITE.whatsapp).toBe('https://wa.me/918623980239');
+    expect(SITE.whatsappPune).toBe('https://wa.me/918623980239');
+    expect(SITE.whatsappDubai).toBe('https://wa.me/971585150487');
     expect(SITE_LOCATION.Pune.whatsapp).toBe('https://wa.me/918623980239');
-    expect(SITE_LOCATION.Dubai.whatsapp).toBe('https://wa.me/918623980239');
+    expect(SITE_LOCATION.Dubai.whatsapp).toBe('https://wa.me/971585150487');
   });
 
   it('builds a properly encoded WhatsApp URL with all form parameters', () => {
@@ -36,6 +38,7 @@ describe('Global Phone Number & WhatsApp Integration', () => {
     });
 
     expect(url).toContain(`https://wa.me/${AURELIA_WHATSAPP_NUMBER}?text=`);
+    expect(url).not.toContain(AURELIA_WHATSAPP_NUMBER_DUBAI);
     const decoded = decodeURIComponent(url);
     expect(decoded).toContain('Property Enquiry');
     expect(decoded).toContain('Pune, India');
@@ -59,6 +62,8 @@ describe('Global Phone Number & WhatsApp Integration', () => {
       },
     });
 
+    expect(url).toContain(`https://wa.me/${AURELIA_WHATSAPP_NUMBER_DUBAI}?text=`);
+    expect(url).not.toContain(AURELIA_WHATSAPP_NUMBER);
     const decoded = decodeURIComponent(url);
     expect(decoded).toContain('Project Enquiry');
     expect(decoded).toContain('Dubai, UAE');
